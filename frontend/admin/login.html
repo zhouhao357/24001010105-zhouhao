@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+  姓名：周浩 | 学号：24001010105 |
+  时间：2026-12-07 | 大模型：Space Bunny
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台登录 - 腾讯视频</title>
+  <link rel="stylesheet" href="/admin/css/zhou_admin.css">
+</head>
+<body>
+  <div class="zhou_admin_login">
+    <h2>腾讯视频 · 管理后台</h2>
+    <form id="zhou_admin_login_form" novalidate>
+      <label>用户名</label>
+      <input id="zhou_admin_username" placeholder="admin" autocomplete="username">
+      <label>密码</label>
+      <input id="zhou_admin_password" type="password" placeholder="请输入密码" autocomplete="current-password">
+      <button type="submit">登录管理后台</button>
+    </form>
+    <p id="zhou_admin_err" style="color:#e74c3c;text-align:center;font-size:13px;margin-top:12px"></p>
+    <p style="text-align:center;color:#999;font-size:12px;margin-top:16px">测试账号：admin / 123456</p>
+  </div>
+  <script src="/js/zhou_api.js"></script>
+  <script src="/admin/js/zhou_admin_common.js"></script>
+  <script>
+    document.getElementById('zhou_admin_login_form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const zhou_u = document.getElementById('zhou_admin_username').value.trim();
+      const zhou_p = document.getElementById('zhou_admin_password').value;
+      if (!zhou_u || !zhou_p) { document.getElementById('zhou_admin_err').textContent = '请输入用户名和密码'; return; }
+      const zhou_res = await zhou_post('/api/user/login', { username: zhou_u, password: zhou_p });
+      if (zhou_res.code !== 0) { document.getElementById('zhou_admin_err').textContent = zhou_res.message; return; }
+      if (zhou_res.data.user.role !== 'admin') { document.getElementById('zhou_admin_err').textContent = '无管理员权限'; return; }
+      zhou_setToken(zhou_res.data.token);
+      zhou_setUser(zhou_res.data.user);
+      location.href = '/admin/index.html';
+    });
+  </script>
+</body>
+</html>

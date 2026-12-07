@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!--
+  姓名：周浩 | 学号：24001010105 |
+  时间：2026-12-07 | 大模型：Space Bunny
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户管理 - 腾讯视频管理后台</title>
+  <link rel="stylesheet" href="/admin/css/zhou_admin.css">
+</head>
+<body>
+  <div class="zhou_admin_layout" id="zhou_layout"></div>
+  <script src="/js/zhou_api.js"></script>
+  <script src="/admin/js/zhou_admin_common.js"></script>
+  <script src="/admin/js/zhou_crud.js"></script>
+  <script>
+    zhou_initCrud({
+      key: 'user', title: '用户管理', api: '/api/admin/user/list',
+      columns: [
+        { label: 'ID', field: 'zhou_id' },
+        { label: '用户名', field: 'zhou_username' },
+        { label: '昵称', field: 'zhou_nickname' },
+        { label: '手机号', field: 'zhou_phone' },
+        { label: '邮箱', field: 'zhou_email' },
+        { label: '角色', field: 'zhou_role' },
+        { label: '注册时间', field: 'zhou_created_at' }
+      ],
+      fields: [
+        { name: 'zhou_username', label: '用户名' },
+        { name: 'zhou_password', label: '密码', type: 'password' },
+        { name: 'zhou_nickname', label: '昵称' },
+        { name: 'zhou_phone', label: '手机号' },
+        { name: 'zhou_email', label: '邮箱' },
+        { name: 'zhou_role', label: '角色', type: 'select', options: [{ value: 'user', label: '普通用户' }, { value: 'admin', label: '管理员' }] }
+      ]
+    });
+  </script>
+</body>
+</html>

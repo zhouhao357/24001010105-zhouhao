@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--
+  姓名：周浩 | 学号：24001010105 |
+  时间：2026-12-07 | 大模型：Space Bunny
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>视频管理 - 腾讯视频管理后台</title>
+  <link rel="stylesheet" href="/admin/css/zhou_admin.css">
+</head>
+<body>
+  <div class="zhou_admin_layout" id="zhou_layout"></div>
+  <script src="/js/zhou_api.js"></script>
+  <script src="/admin/js/zhou_admin_common.js"></script>
+  <script src="/admin/js/zhou_crud.js"></script>
+  <script>
+    zhou_initCrud({
+      key: 'video', title: '视频管理', api: '/api/admin/video/list',
+      columns: [
+        { label: 'ID', field: 'zhou_id' },
+        { label: '封面', render: r => `<img src="${r.zhou_cover}" onerror="this.style.opacity=0">` },
+        { label: '标题', field: 'zhou_title' },
+        { label: '栏目ID', field: 'zhou_category_id' },
+        { label: '类型', field: 'zhou_type' },
+        { label: '评分', field: 'zhou_score' },
+        { label: '播放量', field: 'zhou_views' },
+        { label: 'VIP', render: r => r.zhou_is_vip ? '是' : '否' }
+      ],
+      fields: [
+        { name: 'zhou_title', label: '标题' },
+        { name: 'zhou_category_id', label: '栏目ID', type: 'number', default: 1 },
+        { name: 'zhou_cover', label: '封面路径', default: '/images/cover-default.jpg' },
+        { name: 'zhou_type', label: '类型', default: '剧情' },
+        { name: 'zhou_year', label: '年份', type: 'number', default: 2026 },
+        { name: 'zhou_area', label: '地区', default: '中国大陆' },
+        { name: 'zhou_score', label: '评分', type: 'number', default: 8.0 },
+        { name: 'zhou_duration', label: '时长/集数', default: '共1集' },
+        { name: 'zhou_views', label: '播放量', type: 'number', default: 0 },
+        { name: 'zhou_is_vip', label: 'VIP(0/1)', type: 'number', default: 0 },
+        { name: 'zhou_desc', label: '简介', type: 'textarea' }
+      ]
+    });
+  </script>
+</body>
+</html>

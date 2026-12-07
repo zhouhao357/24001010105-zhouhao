@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+  姓名：周浩 | 学号：24001010105 |
+  时间：2026-12-07 | 大模型：Space Bunny
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分类管理 - 腾讯视频管理后台</title>
+  <link rel="stylesheet" href="/admin/css/zhou_admin.css">
+</head>
+<body>
+  <div class="zhou_admin_layout" id="zhou_layout"></div>
+  <script src="/js/zhou_api.js"></script>
+  <script src="/admin/js/zhou_admin_common.js"></script>
+  <script src="/admin/js/zhou_crud.js"></script>
+  <script>
+    zhou_initCrud({
+      key: 'category', title: '分类管理', api: '/api/admin/category/list',
+      columns: [
+        { label: 'ID', field: 'zhou_id' },
+        { label: '栏目名称', field: 'zhou_name' },
+        { label: '英文标识', field: 'zhou_en' },
+        { label: '图标类名', field: 'zhou_icon' },
+        { label: '排序', field: 'zhou_sort' },
+        { label: '创建时间', field: 'zhou_created_at' }
+      ],
+      fields: [
+        { name: 'zhou_name', label: '栏目名称' },
+        { name: 'zhou_en', label: '英文标识' },
+        { name: 'zhou_icon', label: '图标类名', default: 'icon-tv' },
+        { name: 'zhou_sort', label: '排序', type: 'number', default: 9 }
+      ]
+    });
+  </script>
+</body>
+</html>

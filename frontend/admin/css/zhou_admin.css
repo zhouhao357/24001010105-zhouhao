@@ -1,0 +1,60 @@
+/**
+ * 姓名：周浩 | 学号：24001010105 |
+ * 时间：2026-12-07 | 大模型：Space Bunny
+ * 后台管理样式
+ */
+body { background: #f4f5f7 !important; color: #1f2329 !important; }
+.zhou_admin_layout { display: flex; min-height: 100vh; }
+.zhou_admin_side {
+  width: 220px; background: #1f2329; color: #fff; flex-shrink: 0;
+  display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh;
+}
+.zhou_admin_logo { padding: 22px 20px; font-size: 18px; font-weight: 700; border-bottom: 1px solid #333; color: #ff6900; }
+.zhou_admin_nav { flex: 1; padding: 16px 0; }
+.zhou_admin_nav a {
+  display: block; padding: 12px 22px; color: #bbb; font-size: 14px;
+  border-left: 3px solid transparent; transition: all .2s;
+}
+.zhou_admin_nav a:hover, .zhou_admin_nav a.zhou_active { background: #2a2f38; color: #fff; border-left-color: #ff6900; }
+.zhou_admin_sidefoot { padding: 16px 20px; color: #777; font-size: 12px; border-top: 1px solid #333; }
+.zhou_admin_main { flex: 1; padding: 28px 32px; overflow-x: hidden; }
+.zhou_admin_head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.zhou_admin_head h1 { font-size: 22px; }
+.zhou_admin_cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 24px; }
+.zhou_admin_card { background: #fff; border-radius: 10px; padding: 20px 24px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+.zhou_admin_card .zhou_num { font-size: 30px; font-weight: 700; color: #ff6900; }
+.zhou_admin_card .zhou_label { color: #888; font-size: 13px; margin-top: 6px; }
+.zhou_admin_panel { background: #fff; border-radius: 10px; padding: 22px; box-shadow: 0 2px 10px rgba(0,0,0,.05); margin-bottom: 22px; }
+.zhou_admin_panel h3 { font-size: 16px; margin-bottom: 16px; }
+.zhou_chart { height: 300px; }
+.zhou_admin_toolbar { display: flex; gap: 10px; margin-bottom: 18px; }
+.zhou_admin_toolbar input { padding: 9px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; width: 240px; }
+.zhou_admin_toolbar button { padding: 9px 18px; border: 0; background: #ff6900; color: #fff; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.zhou_admin_toolbar button.zhou_ghost { background: #6c757d; }
+table.zhou_table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.zhou_table th, .zhou_table td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #eee; }
+.zhou_table th { background: #f8f9fa; color: #555; font-weight: 600; }
+.zhou_table tr:hover td { background: #fff8f3; }
+.zhou_table img { width: 44px; height: 56px; object-fit: cover; border-radius: 4px; }
+.zhou_table .zhou_op { color: #ff6900; cursor: pointer; margin-right: 10px; }
+.zhou_table .zhou_op.zhou_del { color: #e74c3c; }
+.zhou_admin_pager { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 18px; font-size: 13px; }
+.zhou_admin_pager button { padding: 6px 12px; border: 1px solid #ddd; background: #fff; border-radius: 5px; cursor: pointer; }
+.zhou_admin_pager button.zhou_active { background: #ff6900; color: #fff; border-color: #ff6900; }
+.zhou_admin_login { max-width: 400px; margin: 100px auto; background: #fff; padding: 36px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.1); }
+.zhou_admin_login h2 { text-align: center; margin-bottom: 24px; color: #1f2329; }
+.zhou_admin_login label { display: block; font-size: 13px; color: #666; margin: 14px 0 6px; }
+.zhou_admin_login input { width: 100%; height: 42px; border: 1px solid #ddd; border-radius: 6px; padding: 0 12px; font-size: 14px; }
+.zhou_admin_login button { width: 100%; height: 42px; background: #ff6900; color: #fff; border: 0; border-radius: 6px; margin-top: 22px; cursor: pointer; font-size: 15px; font-weight: 600; }
+.zhou_modal_mask { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 100; display: none; align-items: center; justify-content: center; }
+.zhou_modal_mask.zhou_show { display: flex; }
+.zhou_modal { background: #fff; border-radius: 10px; width: 560px; max-height: 86vh; overflow: auto; padding: 24px; }
+.zhou_modal h3 { margin-bottom: 18px; font-size: 18px; }
+.zhou_modal .zhou_form_row { margin-bottom: 12px; }
+.zhou_modal label { display: inline-block; width: 90px; font-size: 13px; color: #666; vertical-align: middle; }
+.zhou_modal input, .zhou_modal select, .zhou_modal textarea { width: 440px; padding: 8px 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 13px; vertical-align: middle; }
+.zhou_modal textarea { height: 70px; resize: vertical; }
+.zhou_modal_btns { text-align: right; margin-top: 18px; }
+.zhou_modal_btns button { padding: 9px 22px; border: 0; border-radius: 5px; cursor: pointer; margin-left: 8px; }
+.zhou_modal_btns .zhou_cancel { background: #eee; }
+.zhou_modal_btns .zhou_save { background: #ff6900; color: #fff; }
