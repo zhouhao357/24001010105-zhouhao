@@ -30,7 +30,10 @@ const zhou_shape = (v) => ({
   zhou_alias: v.zhou_alias,
   zhou_language: v.zhou_language,
   zhou_status: v.zhou_status,
-  zhou_want_count: v.zhou_want_count
+  zhou_want_count: v.zhou_want_count,
+  // 观看历史列表额外字段
+  zhou_progress: v.zhou_progress,
+  zhou_history_at: v.zhou_history_at
 });
 
 // GET /api/video/list?page=1&size=12&cate=&kw=
@@ -118,9 +121,12 @@ async function zhou_comment_add(req, res) {
 // GET /api/favorite/list  (需登录)
 async function zhou_favorite_list(req, res) {
   try {
-    const zhou_rows = await zhou_query(`SELECT v.zhou_id,v.zhou_title,v.zhou_cover,v.zhou_score FROM zhou_favorite f
+    // 返回与列表接口一致的卡片字段，避免前端渲染卡片时出现 undefined
+    const zhou_rows = await zhou_query(`SELECT v.zhou_id,v.zhou_title,v.zhou_category_id,v.zhou_cover,v.zhou_desc,
+      v.zhou_year,v.zhou_area,v.zhou_type,v.zhou_score,v.zhou_duration,v.zhou_views,v.zhou_is_vip,v.zhou_created_at
+      FROM zhou_favorite f
       JOIN zhou_video v ON f.zhou_video_id=v.zhou_id WHERE f.zhou_user_id=? ORDER BY f.zhou_created_at DESC`, [req.zhou_user.zhou_id]);
-    zhou_ok(res, { list: zhou_rows });
+    zhou_ok(res, { list: zhou_rows.map(zhou_shape) });
   } catch (e) { zhou_fail(res, 500, '收藏查询失败：' + e.message); }
 }
 
@@ -142,10 +148,13 @@ async function zhou_favorite_toggle(req, res) {
 // GET /api/history/list (需登录)
 async function zhou_history_list(req, res) {
   try {
-    const zhou_rows = await zhou_query(`SELECT v.zhou_id,v.zhou_title,v.zhou_cover,h.zhou_progress,h.zhou_created_at
+    // 与列表接口一致的卡片字段 + 观看进度，保证进度条与卡片角标都有值
+    const zhou_rows = await zhou_query(`SELECT v.zhou_id,v.zhou_title,v.zhou_category_id,v.zhou_cover,v.zhou_desc,
+      v.zhou_year,v.zhou_area,v.zhou_type,v.zhou_score,v.zhou_duration,v.zhou_views,v.zhou_is_vip,v.zhou_created_at,
+      h.zhou_progress,h.zhou_created_at AS zhou_history_at
       FROM zhou_history h JOIN zhou_video v ON h.zhou_video_id=v.zhou_id
       WHERE h.zhou_user_id=? ORDER BY h.zhou_created_at DESC LIMIT 20`, [req.zhou_user.zhou_id]);
-    zhou_ok(res, { list: zhou_rows });
+    zhou_ok(res, { list: zhou_rows.map(zhou_shape) });
   } catch (e) { zhou_fail(res, 500, '历史查询失败：' + e.message); }
 }
 

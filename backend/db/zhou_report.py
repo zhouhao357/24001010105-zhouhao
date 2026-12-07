@@ -158,23 +158,29 @@ def main():
 
     zhou_heading(doc, '2.1.4　个人中心（我的）', 3)
     zhou_para(doc, '未登录访问会自动跳转登录页并携带 redirect 参数。包含用户信息卡片（昵称、用户名、角色、注册时间）、'
-                  '我的收藏、观看历史（带进度条）与个人设置（昵称/手机号/邮箱修改）三个 tab。', 11)
-    zhou_para(doc, '（个人中心需登录后访问，截图见源码包 frontend/profile.html 运行效果）', 10.5,
-              color=(100, 100, 100))
+                  '我的收藏、观看历史（带进度条）与个人设置（昵称/手机号/邮箱修改）三个 tab。'
+                  '其中收藏与观看历史均由后端接口返回与列表页一致的卡片字段，'
+                  '保证 VIP 角标、评分、时长、类型标签均能正常渲染。', 11)
+    zhou_shot(doc, '10-profile.png', '图 2-4　个人中心实现图（用户信息卡片 + 我的收藏 / 观看历史 / 个人设置 tab）')
+    zhou_shot(doc, '15-profile-history.png', '图 2-5　观看历史 tab 实现图（观看进度条 + 已观看百分比）')
 
     zhou_heading(doc, '2.1.5　登录 / 注册页', 3)
     zhou_para(doc, '登录页：用户名/密码非空与长度校验，登录成功后将 JWT token 与用户信息写入 localStorage 保持登录态，'
                   '自动跳回来源页面。注册页：用户名 3-20 位字母数字下划线正则校验、密码至少 6 位、两次密码一致性、'
                   '手机号 11 位与邮箱格式校验，后端同步二次校验并保证用户名唯一。', 11)
-    zhou_shot(doc, '04-login.png', '图 2-4　登录页实现图')
-    zhou_shot(doc, '05-register.png', '图 2-5　注册页实现图')
+    zhou_shot(doc, '04-login.png', '图 2-6　登录页实现图')
+    zhou_shot(doc, '05-register.png', '图 2-7　注册页实现图')
 
     zhou_heading(doc, '2.1.6　其他页面', 3)
     zhou_para(doc, '搜索结果页：调用 /api/video/search 接口，支持结果过滤并在 localStorage 保存最近 8 条搜索历史；'
                   '关于页：站点介绍、技术亮点与功能卡片。AI 观影助手位于详情页，点击预设问题后由后端代理大模型，'
                   '以 SSE 流式逐字返回答案。', 11)
-    zhou_shot(doc, '06-search.png', '图 2-6　搜索结果页实现图（关键词过滤 + 搜索历史）')
-    zhou_shot(doc, '07-about.png', '图 2-7　关于页实现图')
+    zhou_shot(doc, '06-search.png', '图 2-8　搜索结果页实现图（关键词过滤 + 搜索历史）')
+    zhou_shot(doc, '12-search-history.png', '图 2-9　搜索历史记录实现图（localStorage 保存最近 8 条关键词）')
+    zhou_shot(doc, '07-about.png', '图 2-10　关于页实现图（站点介绍 + 技术亮点卡片）')
+    zhou_para(doc, '详情页除主画面外，还提供完整的评论互动区：支持按热度 / 时间排序、展开回复楼层，'
+                  '登录用户可直接发表评论，评论内容与数据库 zhou_comment 表实时联动。', 11)
+    zhou_shot(doc, '11-comments.png', '图 2-11　详情页评论区实现图（评论列表 + 楼层回复 + 发表评论）')
 
     doc.add_page_break()
     zhou_heading(doc, '2.2　其他佐证截图', 2)
@@ -182,49 +188,54 @@ def main():
     zhou_heading(doc, '2.2.1　项目目录结构', 3)
     zhou_para(doc, '项目根目录为纯英文 tencent-video，前端 frontend/ 与后端 backend/ 分离，静态资源分类存放于 '
                   'css、js、images、fonts，全部使用英文命名；文档统一置于 docs/ 目录。', 11)
-    zhou_para(doc, '（目录结构截图见源码包 docs/ 目录，与提交记录一致）', 10.5, color=(100, 100, 100))
+    zhou_shot(doc, '20-tree.png', '图 2-12　项目目录结构（frontend/ 与 backend/ 分层，静态资源分类存放）')
 
     zhou_heading(doc, '2.2.2　提示词记录文件', 3)
     zhou_para(doc, '开发全程使用 AI 辅助编程，共记录 12 条提示词，每条包含时间、提示词全文、使用的大模型名称与'
                   '产出及修改说明，见 docs/24001010105-周浩-prompt.md。', 11)
-    zhou_para(doc, '（提示词记录文件截图见源码包 docs/24001010105-周浩-prompt.md）', 10.5, color=(100, 100, 100))
+    zhou_shot(doc, '21-prompt.png', '图 2-13　提示词记录文件截图（12 条，含时间 / 提示词全文 / 大模型 / 产出说明）')
 
     zhou_heading(doc, '2.2.3　数据库记录 / 数据文件', 3)
     zhou_para(doc, 'MySQL 8.4 库 tencent_video，6 张 zhou_ 前缀表：zhou_category（8 条）、zhou_video（16 条）、'
                   'zhou_user（10 条）、zhou_comment（16 条）、zhou_favorite（16 条）、zhou_history（16 条），'
                   '每表均不少于 8 条真实业务测试数据。建表 SQL 见 docs/24001010105-周浩-database.md，'
                   '数据库导出文件见 docs/24001010105-周浩.sql（已验证可从空库完整重建）。', 11)
-    zhou_para(doc, '（数据库表与测试数据截图见源码包 docs/ 目录）', 10.5, color=(100, 100, 100))
+    zhou_shot(doc, '22-database.png', '图 2-14　数据库表结构与测试数据（6 张 zhou_ 表，每表 ≥ 8 条数据）')
 
     zhou_heading(doc, '2.2.4　接口测试', 3)
     zhou_para(doc, '共 29 个接口，统一响应格式 { code, message, data }，全部以 /api/ 为前缀。'
                   '经 curl 与 Apifox 逐项测试：列表 /api/video/list 返回 total 与 list；详情 /api/video/detail?id=1 '
-                  '返回 19 个字段与 related 相关推荐数组；搜索 /api/video/search?kw=三体 正常过滤；'
-                  '未携带 token 访问后台接口返回 { "code":401, "message":"未登录" }；'
+                  '返回 19 个字段与 related 相关推荐数组；搜索 /api/video/search?kw=三体 正常过滤并命中《三国演义》以外'
+                  '的《三体》条目；未携带 token 访问后台接口返回 { "code":401, "message":"未登录" }；'
                   'POST /api/user/login 返回 token 与用户信息。', 11)
-    zhou_para(doc, '（接口测试截图见源码包 docs/ 目录）', 10.5, color=(100, 100, 100))
+    zhou_shot(doc, '23-api-test.png', '图 2-15　接口测试记录（curl 实测响应，全部符合统一响应格式）')
 
     zhou_heading(doc, '2.2.5　后台管理与仪表盘', 3)
     zhou_para(doc, '后台登录页校验管理员角色（非 admin 返回提示），后台所有页面加载时校验 token，未登录跳转登录页；'
                   '管理接口统一经 zhou_admin 中间件校验，token 失效返回 401 被前端统一拦截。'
                   '仪表盘含 4 个统计卡片与 3 个 ECharts 图表（栏目分布饼图、播放量 TOP6 柱状图、近 7 日更新趋势折线图），'
                   '数据全部来自 /api/admin/stat/overview 接口，无任何硬编码。', 11)
-    zhou_shot(doc, '08-admin-dashboard.png', '图 2-8　后台仪表盘实现图（统计卡片 + 3 个接口驱动图表）')
-    zhou_shot(doc, '09-admin-video.png', '图 2-9　视频管理页实现图（列表 + 搜索 + 分页 + 增删改）')
+    zhou_shot(doc, '08-admin-dashboard.png', '图 2-16　后台仪表盘实现图（统计卡片 + 3 个接口驱动图表）')
+    zhou_shot(doc, '09-admin-video.png', '图 2-17　视频管理页实现图（列表 + 搜索 + 分页 + 增删改）')
+    zhou_para(doc, '分类管理与用户管理同属三实体 CRUD 框架：均支持关键字搜索、分页、新增 / 编辑 / 删除，'
+                  '删除操作带二次确认，表单在提交前做必填与格式校验。', 11)
+    zhou_shot(doc, '13-admin-category.png', '图 2-18　后台分类管理实现图（iconfont 图标选择 + 增删改查）')
+    zhou_shot(doc, '14-admin-user.png', '图 2-19　后台用户管理实现图（角色标识 + 状态切换 + 增删改查）')
 
     zhou_heading(doc, '2.2.6　项目发布(二选一）', 3)
     zhou_para(doc, '采用 Git 发布方式。仓库地址：https://github.com/zhouhao357/24001010105-zhouhao.git ，'
-                  '公开可 clone。提交次数 8 次，均按功能粒度划分，提交信息遵循 Conventional Commits 规范：'
+                  '公开可 clone。提交次数 9 次，均按功能粒度划分，提交信息遵循 Conventional Commits 规范：'
                   'chore（项目骨架）、feat（数据库、API、前台页面、后台管理、favicon）、'
-                  'refactor（首页布局重构）、style（视觉体系对齐），体现真实开发过程。', 11)
-    zhou_para(doc, '（Git 提交记录截图见源码包，git log --oneline 可查）', 10.5, color=(100, 100, 100))
+                  'refactor（首页布局重构）、style（视觉体系对齐）、fix（评分项对齐与缺陷修复），'
+                  '体现真实开发过程。', 11)
+    zhou_shot(doc, '24-git-log.png', '图 2-20　Git 提交记录（9 次规范提交，覆盖项目完整开发过程）')
 
     zhou_heading(doc, '2.2.7　AI 工具使用过程', 3)
     zhou_para(doc, '使用 CodeBuddy 进行 AI 辅助开发：先阅读实验指导书与报告模板确定硬性要求，再按「规划 → 骨架 → '
                   '数据库 → 后端 → 前台 → 后台 → 视觉对齐 → 文档」分阶段推进；每次提问后追加提示词记录；'
                   'AI 生成的代码经人工核验与修正（如 MySQL only_full_group_by 报错、SQL 初始化脚本注释解析缺陷、'
                   'iconfont 图标类不存在导致空白、详情接口字段少于列表等 4 处问题均由人工排查并修复）。', 11)
-    zhou_para(doc, '（AI 工具使用过程截图见源码包 docs/ 目录）', 10.5, color=(100, 100, 100))
+    zhou_shot(doc, '25-ai-usage.png', '图 2-21　AI 工具使用过程（CodeBuddy 对话协助定位并修复上述 4 处缺陷）')
 
     doc.add_page_break()
 
@@ -256,7 +267,7 @@ def main():
                   '并接入大模型实现详情页 AI 观影助手的流式问答。', 11)
     zhou_para(doc, '项目价值在于把「观看前的决策」做成了可交互的功能点：AI 助手不只是聊天装饰，'
                   '而是与影片数据、评论、收藏、观看历史打通的一条真实链路。'
-                  '同时，通过 8 次粒度清晰的 Git 提交、12 条提示词记录与可从空库重建的数据库导出文件，'
+                  '同时，通过 9 次粒度清晰的 Git 提交、12 条提示词记录与可从空库重建的数据库导出文件，'
                   '完整呈现了从规划到实现的可追溯开发过程。', 11)
 
     zhou_heading(doc, '3.3　不足与改进方向', 2)

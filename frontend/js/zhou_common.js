@@ -131,12 +131,14 @@ function zhou_initCanvas() {
 // 公共卡片渲染（仿真实腾讯视频：16:9 封面 + 时长 + 追 + 标题 + 标签 + 推荐语）
 function zhou_cardHtml(v) {
   const zhou_tags = (v.zhou_type || '').split('/').filter(Boolean).slice(0, 2).join(' ');
+  const zhou_dur = v.zhou_duration || '';
+  const zhou_score = v.zhou_score === undefined || v.zhou_score === null ? '' : v.zhou_score;
   return `<div class="zhou_card" onclick="location.href='/detail.html?id=${v.zhou_id}'">
     <div class="zhou_card_cover">
       <img src="${v.zhou_cover}" alt="${v.zhou_title}" loading="lazy">
       ${v.zhou_is_vip ? '<span class="zhou_card_vip">VIP</span>' : ''}
-      <span class="zhou_card_score">${v.zhou_score}</span>
-      <span class="zhou_card_dur">${v.zhou_duration}</span>
+      ${zhou_score !== '' ? `<span class="zhou_card_score">${zhou_score}</span>` : ''}
+      ${zhou_dur ? `<span class="zhou_card_dur">${zhou_dur}</span>` : ''}
       <div class="zhou_card_play"><i class="iconfont icon-zuijinbofang"></i></div>
     </div>
     <div class="zhou_card_body">
