@@ -191,9 +191,9 @@ def main():
     zhou_shot(doc, '20-tree.png', '图 2-12　项目目录结构（frontend/ 与 backend/ 分层，静态资源分类存放）')
 
     zhou_heading(doc, '2.2.2　提示词记录文件', 3)
-    zhou_para(doc, '开发全程使用 AI 辅助编程，共记录 12 条提示词，每条包含时间、提示词全文、使用的大模型名称与'
+    zhou_para(doc, '开发全程使用 AI 辅助编程，共记录 14 条提示词，每条包含时间、提示词全文、使用的大模型名称与'
                   '产出及修改说明，见 docs/24001010105-周浩-prompt.md。', 11)
-    zhou_shot(doc, '21-prompt.png', '图 2-13　提示词记录文件截图（12 条，含时间 / 提示词全文 / 大模型 / 产出说明）')
+    zhou_shot(doc, '21-prompt.png', '图 2-13　提示词记录文件截图（14 条，含时间 / 提示词全文 / 大模型 / 产出说明）')
 
     zhou_heading(doc, '2.2.3　数据库记录 / 数据文件', 3)
     zhou_para(doc, 'MySQL 8.4 库 tencent_video，6 张 zhou_ 前缀表：zhou_category（8 条）、zhou_video（16 条）、'
@@ -224,18 +224,19 @@ def main():
 
     zhou_heading(doc, '2.2.6　项目发布(二选一）', 3)
     zhou_para(doc, '采用 Git 发布方式。仓库地址：https://github.com/zhouhao357/24001010105-zhouhao.git ，'
-                  '公开可 clone。提交次数 9 次，均按功能粒度划分，提交信息遵循 Conventional Commits 规范：'
+                  '公开可 clone。提交次数 10 次，均按功能粒度划分，提交信息遵循 Conventional Commits 规范：'
                   'chore（项目骨架）、feat（数据库、API、前台页面、后台管理、favicon）、'
                   'refactor（首页布局重构）、style（视觉体系对齐）、fix（评分项对齐与缺陷修复），'
                   '体现真实开发过程。', 11)
-    zhou_shot(doc, '24-git-log.png', '图 2-20　Git 提交记录（9 次规范提交，覆盖项目完整开发过程）')
+    zhou_shot(doc, '24-git-log.png', '图 2-20　Git 提交记录（10 次规范提交，覆盖项目完整开发过程）')
 
     zhou_heading(doc, '2.2.7　AI 工具使用过程', 3)
     zhou_para(doc, '使用 CodeBuddy 进行 AI 辅助开发：先阅读实验指导书与报告模板确定硬性要求，再按「规划 → 骨架 → '
                   '数据库 → 后端 → 前台 → 后台 → 视觉对齐 → 文档」分阶段推进；每次提问后追加提示词记录；'
                   'AI 生成的代码经人工核验与修正（如 MySQL only_full_group_by 报错、SQL 初始化脚本注释解析缺陷、'
-                  'iconfont 图标类不存在导致空白、详情接口字段少于列表等 4 处问题均由人工排查并修复）。', 11)
-    zhou_shot(doc, '25-ai-usage.png', '图 2-21　AI 工具使用过程（CodeBuddy 对话协助定位并修复上述 4 处缺陷）')
+                  'iconfont 图标类不存在导致空白、详情接口字段少于列表、收藏与历史接口字段缺失导致卡片显示 undefined '
+                  '等 5 处问题均由人工排查并修复）。', 11)
+    zhou_shot(doc, '25-ai-usage.png', '图 2-21　AI 工具使用过程（CodeBuddy 对话协助定位并修复上述 5 处缺陷）')
 
     doc.add_page_break()
 
@@ -267,7 +268,7 @@ def main():
                   '并接入大模型实现详情页 AI 观影助手的流式问答。', 11)
     zhou_para(doc, '项目价值在于把「观看前的决策」做成了可交互的功能点：AI 助手不只是聊天装饰，'
                   '而是与影片数据、评论、收藏、观看历史打通的一条真实链路。'
-                  '同时，通过 9 次粒度清晰的 Git 提交、12 条提示词记录与可从空库重建的数据库导出文件，'
+                  '同时，通过 10 次粒度清晰的 Git 提交、14 条提示词记录与可从空库重建的数据库导出文件，'
                   '完整呈现了从规划到实现的可追溯开发过程。', 11)
 
     zhou_heading(doc, '3.3　不足与改进方向', 2)

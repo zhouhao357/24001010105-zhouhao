@@ -262,6 +262,8 @@ def zhou_ai_usage():
         ('ai', '已改写为子查询写法，显式包含\n非聚合列 zhou_created_at，\n接口现已正常返回统计数据。'),
         ('user', 'iconfont 里没有 icon-tv 这个类，\n图标全是空白。'),
         ('ai', '已核对字体文件的类名清单，\n改为 icon-zuijinbofang 等\n真实存在的图标类。'),
+        ('user', '个人中心收藏卡片的时长角标\n显示 undefined。'),
+        ('ai', '收藏与历史接口只查了 4 个字段，\n已补全为 13 / 15 个卡片字段，\n前端再加空值兜底。'),
     ]
     y = 112
     for role, txt in chat:
