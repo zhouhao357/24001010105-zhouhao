@@ -1,0 +1,60 @@
+/**
+ * 姓名：周浩 | 学号：24001010105 |
+ * 时间：2026-12-07 | 大模型：Space Bunny
+ * 详情页样式
+ */
+
+.zhou_detail_top { display: grid; grid-template-columns: 300px 1fr; gap: 32px; margin-bottom: 36px; }
+.zhou_detail_cover { border-radius: 12px; overflow: hidden; aspect-ratio: 4/5; position: relative; }
+.zhou_detail_cover img { width: 100%; height: 100%; object-fit: cover; }
+.zhou_detail_cover::after {
+  content: '▶'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 64px; color: rgba(255,255,255,.85); background: rgba(0,0,0,.25); cursor: pointer;
+}
+.zhou_detail_info h1 { font-size: 30px; margin-bottom: 14px; }
+.zhou_detail_meta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.zhou_detail_meta span { background: var(--zhou-panel2); padding: 5px 14px; border-radius: 16px; font-size: 13px; color: #ccc; }
+.zhou_detail_meta .zhou_score { color: #ffb400; font-weight: 700; font-size: 16px; }
+.zhou_detail_desc { color: #bbb; font-size: 14px; line-height: 2; margin-bottom: 24px; }
+.zhou_detail_actions { display: flex; gap: 12px; margin-bottom: 24px; }
+.zhou_detail_actions button { min-width: 120px; }
+.zhou_detail_stats { display: flex; gap: 28px; color: var(--zhou-sub); font-size: 13px; }
+
+.zhou_detail_tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--zhou-border); margin-bottom: 20px; }
+.zhou_detail_tab { padding: 12px 4px; color: var(--zhou-sub); font-size: 16px; cursor: pointer; border-bottom: 2px solid transparent; transition: all .2s; }
+.zhou_detail_tab.zhou_active { color: var(--zhou-orange); border-bottom-color: var(--zhou-orange); font-weight: 600; }
+
+.zhou_episodes { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; margin-bottom: 36px; }
+.zhou_episode {
+  background: var(--zhou-panel); border: 1px solid var(--zhou-border); border-radius: 6px;
+  height: 40px; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; cursor: pointer; transition: all .2s;
+}
+.zhou_episode:hover, .zhou_episode.zhou_active { border-color: var(--zhou-orange); color: var(--zhou-orange); }
+
+.zhou_comment_item { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--zhou-border); }
+.zhou_comment_avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--zhou-panel2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--zhou-orange); }
+.zhou_comment_main { flex: 1; }
+.zhou_comment_name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.zhou_comment_text { font-size: 14px; color: #ccc; }
+.zhou_comment_time { font-size: 12px; color: #666; margin-top: 6px; }
+.zhou_comment_form { display: flex; gap: 10px; margin: 20px 0 36px; }
+.zhou_comment_form input { flex: 1; }
+
+/* AI 观影助手 */
+.zhou_ai_box {
+  background: linear-gradient(135deg, #1a1a24 0%, #201820 100%);
+  border: 1px solid #3a2a30; border-radius: 12px; padding: 24px; margin-bottom: 36px;
+}
+.zhou_ai_head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.zhou_ai_head i { font-size: 24px; color: var(--zhou-orange); font-style: normal; }
+.zhou_ai_head h3 { font-size: 18px; }
+.zhou_ai_head span { font-size: 12px; color: var(--zhou-sub); background: rgba(255,105,0,.15); padding: 3px 10px; border-radius: 10px; }
+.zhou_ai_questions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.zhou_ai_q { background: var(--zhou-panel2); border: 1px solid var(--zhou-border); border-radius: 16px; padding: 6px 14px; font-size: 13px; color: #ccc; cursor: pointer; transition: all .2s; }
+.zhou_ai_q:hover { border-color: var(--zhou-orange); color: var(--zhou-orange); }
+.zhou_ai_answer {
+  background: rgba(0,0,0,.25); border-radius: 8px; padding: 16px; min-height: 60px;
+  font-size: 14px; line-height: 1.9; color: #ddd; white-space: pre-wrap;
+}
+.zhou_ai_answer::before { content: 'AI 助手：'; color: var(--zhou-orange); font-weight: 600; }

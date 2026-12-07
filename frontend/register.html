@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  姓名：周浩 | 学号：24001010105 |
+  时间：2026-12-07 | 大模型：Space Bunny
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 - 腾讯视频</title>
+  <link rel="stylesheet" href="/fonts/iconfont.css">
+  <link rel="stylesheet" href="/css/zhou_main.css">
+</head>
+<body>
+  <div id="zhou_header"></div>
+  <main class="zhou_main">
+    <div class="zhou_form_wrap">
+      <div class="zhou_form_card">
+        <div class="zhou_form_title">注册腾讯视频</div>
+        <div class="zhou_form_sub">创建账号，开启精彩观影体验</div>
+        <form id="zhou_register_form" novalidate>
+          <div class="zhou_form_item">
+            <label>用户名（3-20位字母数字下划线）</label>
+            <input class="zhou_input" id="zhou_reg_username" placeholder="请输入用户名">
+            <div class="zhou_form_error" id="zhou_reg_username_err"></div>
+          </div>
+          <div class="zhou_form_item">
+            <label>昵称</label>
+            <input class="zhou_input" id="zhou_reg_nickname" placeholder="请输入昵称">
+            <div class="zhou_form_error"></div>
+          </div>
+          <div class="zhou_form_item">
+            <label>密码（至少6位）</label>
+            <input class="zhou_input" id="zhou_reg_password" type="password" placeholder="请输入密码">
+            <div class="zhou_form_error" id="zhou_reg_password_err"></div>
+          </div>
+          <div class="zhou_form_item">
+            <label>确认密码</label>
+            <input class="zhou_input" id="zhou_reg_password2" type="password" placeholder="请再次输入密码">
+            <div class="zhou_form_error" id="zhou_reg_password2_err"></div>
+          </div>
+          <div class="zhou_form_item">
+            <label>手机号（选填）</label>
+            <input class="zhou_input" id="zhou_reg_phone" placeholder="11位手机号">
+            <div class="zhou_form_error" id="zhou_reg_phone_err"></div>
+          </div>
+          <div class="zhou_form_item">
+            <label>邮箱（选填）</label>
+            <input class="zhou_input" id="zhou_reg_email" placeholder="example@email.com">
+            <div class="zhou_form_error" id="zhou_reg_email_err"></div>
+          </div>
+          <button type="submit" class="zhou_btn zhou_form_submit">注册</button>
+        </form>
+        <div class="zhou_form_foot">已有账号？<a href="/login.html">立即登录</a></div>
+      </div>
+    </div>
+  </main>
+  <div id="zhou_footer"></div>
+  <script src="/js/zhou_api.js"></script>
+  <script src="/js/zhou_common.js"></script>
+  <script src="/js/zhou_register.js"></script>
+</body>
+</html>

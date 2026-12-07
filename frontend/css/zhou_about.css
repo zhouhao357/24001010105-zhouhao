@@ -1,0 +1,14 @@
+/**
+ * 姓名：周浩 | 学号：24001010105 |
+ * 时间：2026-12-07 | 大模型：Space Bunny
+ * 关于页样式
+ */
+.zhou_about_card { background: var(--zhou-panel); border: 1px solid var(--zhou-border); border-radius: 14px; padding: 36px; margin-bottom: 28px; }
+.zhou_about_card h2 { font-size: 24px; margin-bottom: 18px; color: var(--zhou-orange); }
+.zhou_about_card p { color: #bbb; font-size: 15px; line-height: 2; margin-bottom: 10px; }
+.zhou_about_grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.zhou_about_item { background: var(--zhou-panel); border: 1px solid var(--zhou-border); border-radius: 12px; padding: 24px; transition: transform .3s, border-color .3s; }
+.zhou_about_item:hover { transform: translateY(-4px); border-color: var(--zhou-orange); }
+.zhou_about_item i { font-size: 32px; color: var(--zhou-orange); font-style: normal; display: block; margin-bottom: 14px; }
+.zhou_about_item h3 { font-size: 17px; margin-bottom: 8px; }
+.zhou_about_item p { color: var(--zhou-sub); font-size: 13px; line-height: 1.8; }

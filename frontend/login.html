@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!--
+  姓名：周浩 | 学号：24001010105 |
+  时间：2026-12-07 | 大模型：Space Bunny
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 - 腾讯视频</title>
+  <link rel="stylesheet" href="/fonts/iconfont.css">
+  <link rel="stylesheet" href="/css/zhou_main.css">
+</head>
+<body>
+  <div id="zhou_header"></div>
+  <main class="zhou_main">
+    <div class="zhou_form_wrap">
+      <div class="zhou_form_card">
+        <div class="zhou_form_title">登录腾讯视频</div>
+        <div class="zhou_form_sub">欢迎回来，继续你的观影之旅</div>
+        <form id="zhou_login_form" novalidate>
+          <div class="zhou_form_item">
+            <label>用户名</label>
+            <input class="zhou_input" id="zhou_username" placeholder="请输入用户名" autocomplete="username">
+            <div class="zhou_form_error" id="zhou_username_err"></div>
+          </div>
+          <div class="zhou_form_item">
+            <label>密码</label>
+            <input class="zhou_input" id="zhou_password" type="password" placeholder="请输入密码" autocomplete="current-password">
+            <div class="zhou_form_error" id="zhou_password_err"></div>
+          </div>
+          <button type="submit" class="zhou_btn zhou_form_submit">登录</button>
+        </form>
+        <div class="zhou_form_foot">还没有账号？<a href="/register.html">立即注册</a></div>
+        <div class="zhou_form_foot" style="font-size:12px;color:#666">测试账号：zhou01 / 密码：123456；管理员：admin / 123456</div>
+      </div>
+    </div>
+  </main>
+  <div id="zhou_footer"></div>
+  <script src="/js/zhou_api.js"></script>
+  <script src="/js/zhou_common.js"></script>
+  <script src="/js/zhou_login.js"></script>
+</body>
+</html>

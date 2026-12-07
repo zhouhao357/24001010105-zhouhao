@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--
+  姓名：周浩 | 学号：24001010105 |
+  时间：2026-12-07 | 大模型：Space Bunny
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搜索结果 - 腾讯视频</title>
+  <link rel="stylesheet" href="/fonts/iconfont.css">
+  <link rel="stylesheet" href="/css/zhou_main.css">
+  <link rel="stylesheet" href="/css/zhou_search.css">
+</head>
+<body>
+  <div id="zhou_header"></div>
+  <main class="zhou_main">
+    <section class="zhou_section">
+      <div class="zhou_section_head"><div class="zhou_section_title" id="zhou_search_title">搜索结果</div></div>
+      <div class="zhou_search_box">
+        <input class="zhou_input" id="zhou_search_input" placeholder="输入关键词搜索影片">
+        <button class="zhou_btn" onclick="zhou_doSearchPage()">搜索</button>
+      </div>
+      <div class="zhou_history_box" id="zhou_history_box"></div>
+      <div class="zhou_grid" id="zhou_search_result"></div>
+    </section>
+  </main>
+  <div id="zhou_footer"></div>
+  <script src="/js/zhou_api.js"></script>
+  <script src="/js/zhou_common.js"></script>
+  <script src="/js/zhou_search.js"></script>
+</body>
+</html>
