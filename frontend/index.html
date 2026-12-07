@@ -10,21 +10,26 @@
   <title>腾讯视频 - 首页</title>
   <link rel="stylesheet" href="/fonts/iconfont.css">
   <link rel="stylesheet" href="/css/zhou_main.css">
+  <link rel="stylesheet" href="/css/zhou_home.css">
 </head>
 <body>
-  <span id="zhou_canvas_enable" hidden></span>
   <div id="zhou_header"></div>
-  <main class="zhou_main">
-    <div class="zhou_banner" id="zhou_banner">
-      <div class="zhou_banner_arrows">
-        <button class="zhou_banner_arrow" onclick="zhou_bannerPrev()">‹</button>
-        <button class="zhou_banner_arrow" onclick="zhou_bannerNext()">›</button>
-      </div>
-      <div class="zhou_banner_dots" id="zhou_banner_dots"></div>
-    </div>
 
+  <!-- 全屏沉浸大图背景（仿腾讯视频首页） -->
+  <section class="zhou_hero" id="zhou_hero">
+    <div id="zhou_hero_items"></div>
+    <div class="zhou_hero_mask"></div>
+    <div class="zhou_hero_info" id="zhou_hero_info"></div>
+    <div class="zhou_hero_dots" id="zhou_hero_dots"></div>
+    <button class="zhou_hero_arrow zhou_hero_prev" onclick="zhou_heroPrev()">‹</button>
+    <button class="zhou_hero_arrow zhou_hero_next" onclick="zhou_heroNext()">›</button>
+  </section>
+
+  <main class="zhou_main">
     <section class="zhou_section">
-      <div class="zhou_section_head"><div class="zhou_section_title">频道导航</div></div>
+      <div class="zhou_section_head">
+        <div class="zhou_section_title">频道导航</div>
+      </div>
       <div class="zhou_cates" id="zhou_cates"></div>
     </section>
 

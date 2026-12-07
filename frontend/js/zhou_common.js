@@ -4,36 +4,51 @@
  * 公共组件：页头、页脚、返回顶部、canvas 粒子背景、toast
  */
 
+// 左侧竖排导航（仿腾讯视频）
 const zhou_nav_items = [
-  { name: '首页', href: '/index.html' },
-  { name: '电视剧', href: '/list.html?cate=1' },
-  { name: '电影', href: '/list.html?cate=2' },
-  { name: '综艺', href: '/list.html?cate=3' },
-  { name: '动漫', href: '/list.html?cate=4' },
-  { name: '搜索', href: '/search.html' },
-  { name: '关于', href: '/about.html' }
+  { name: '首页', href: '/index.html', icon: '★', key: 'index' },
+  { name: 'VIP会员', href: '/list.html?cate=1', icon: 'V', key: 'cate1' },
+  { name: '电视剧', href: '/list.html?cate=1', icon: '▣', key: 'cate1' },
+  { name: '电影', href: '/list.html?cate=2', icon: '◉', key: 'cate2' },
+  { name: '综艺', href: '/list.html?cate=3', icon: '♥', key: 'cate3' },
+  { name: '动漫', href: '/list.html?cate=4', icon: '✦', key: 'cate4' },
+  { name: '纪录片', href: '/list.html?cate=5', icon: '▤', key: 'cate5' },
+  { name: '体育', href: '/list.html?cate=6', icon: '◐', key: 'cate6' },
+  { name: '搜索', href: '/search.html', icon: '⌕', key: 'search' },
+  { name: '关于', href: '/about.html', icon: 'ⓘ', key: 'about' }
 ];
 
 function zhou_renderHeader() {
   const zhou_user = zhou_getUser();
-  const zhou_active = location.pathname.split('/').pop() || 'index.html';
-  const zhou_navHtml = zhou_nav_items.map(n => {
-    const zhou_isActive = (n.href.includes(zhou_active) && zhou_active !== 'index.html') || (zhou_active === 'index.html' && n.href === '/index.html');
-    return `<a href="${n.href}" class="${zhou_isActive ? 'zhou_active' : ''}">${n.name}</a>`;
-  }).join('');
+  const zhou_page = location.pathname.split('/').pop() || 'index.html';
+  const zhou_cate = new URLSearchParams(location.search).get('cate');
+  const zhou_key = zhou_page === 'index.html' ? 'index' : zhou_cate ? 'cate' + zhou_cate : zhou_page.replace('.html', '');
+  const zhou_navHtml = zhou_nav_items.map(n =>
+    `<a href="${n.href}" class="${n.key === zhou_key ? 'zhou_active' : ''}"><span class="zhou_nav_icon">${n.icon}</span><span>${n.name}</span></a>`
+  ).join('');
   const zhou_right = zhou_user
-    ? `<a href="/profile.html" class="zhou_avatar" title="${zhou_user.nickname}">${zhou_user.nickname.charAt(0)}</a>
-       <button class="zhou_btn_ghost" onclick="zhou_logout()">退出</button>`
-    : `<a href="/login.html" class="zhou_btn_ghost">登录</a>
-       <a href="/register.html" class="zhou_btn">注册</a>`;
-  return `<header class="zhou_header"><div class="zhou_header_inner">
-    <a href="/index.html" class="zhou_logo"><i class="iconfont icon-sousuo"></i>腾讯视频</a>
-    <nav class="zhou_nav">${zhou_navHtml}</nav>
-    <div class="zhou_header_right">
-      <div class="zhou_search"><i class="iconfont icon-sousuo"></i>
-        <input id="zhou_header_kw" type="text" placeholder="搜索你感兴趣的影片" onkeydown="if(event.key==='Enter')zhou_doSearch()"></div>
+    ? `<a href="/profile.html" class="zhou_user_chip" title="${zhou_user.nickname}">${zhou_user.nickname.charAt(0)}</a>`
+    : `<a href="/login.html" class="zhou_login_btn">登录</a>`;
+  // 左侧竖排导航
+  const zhou_sidebar = `<aside class="zhou_sidebar">
+    <a href="/index.html" class="zhou_logo"><span class="zhou_logo_play">▶</span>腾讯视频</a>
+    <nav class="zhou_side_nav">${zhou_navHtml}</nav>
+    <div class="zhou_side_foot">周浩 · 24001010105<br>高级网页设计 I</div>
+  </aside>`;
+  // 顶部栏：中间大搜索框 + 右侧会员/历史/客户端/更多/登录
+  const zhou_topbar = `<header class="zhou_topbar">
+    <div class="zhou_top_search"><i class="iconfont icon-sousuo"></i>
+      <input id="zhou_header_kw" type="text" placeholder="此刻的生活" onkeydown="if(event.key==='Enter')zhou_doSearch()">
+    </div>
+    <div class="zhou_top_actions">
+      <a href="/profile.html" class="zhou_top_vip"><span>V</span>会员专区</a>
+      <a href="/profile.html" class="zhou_top_item"><i>◷</i>历史</a>
+      <a href="/about.html" class="zhou_top_item"><i>▣</i>客户端</a>
+      <a href="/about.html" class="zhou_top_item"><i>⊞</i>更多</a>
       ${zhou_right}
-    </div></div></header>`;
+    </div>
+  </header>`;
+  return zhou_sidebar + zhou_topbar;
 }
 
 function zhou_renderFooter() {
