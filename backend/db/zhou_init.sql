@@ -135,3 +135,12 @@ INSERT INTO zhou_favorite (zhou_user_id,zhou_video_id) VALUES
 
 INSERT INTO zhou_history (zhou_user_id,zhou_video_id,zhou_progress) VALUES
 (2,1,85),(2,3,42),(2,6,100),(3,7,60),(3,9,100),(3,10,25),(4,3,90),(4,6,100),(5,4,75),(5,11,30),(6,12,100),(6,16,55),(7,15,80),(8,2,100),(8,16,45),(9,7,70);
+
+-- 更新内容创建时间分布，使仪表盘「近 7 日趋势」图呈现真实曲线
+UPDATE zhou_video SET zhou_created_at = DATE_SUB(NOW(), INTERVAL 6 DAY) WHERE zhou_id IN (1,2,3);
+UPDATE zhou_video SET zhou_created_at = DATE_SUB(NOW(), INTERVAL 5 DAY) WHERE zhou_id IN (4,5,6);
+UPDATE zhou_video SET zhou_created_at = DATE_SUB(NOW(), INTERVAL 4 DAY) WHERE zhou_id IN (7,8);
+UPDATE zhou_video SET zhou_created_at = DATE_SUB(NOW(), INTERVAL 3 DAY) WHERE zhou_id IN (9,10);
+UPDATE zhou_video SET zhou_created_at = DATE_SUB(NOW(), INTERVAL 2 DAY) WHERE zhou_id IN (11,12,13);
+UPDATE zhou_video SET zhou_created_at = DATE_SUB(NOW(), INTERVAL 1 DAY) WHERE zhou_id IN (14,15);
+UPDATE zhou_video SET zhou_created_at = NOW() WHERE zhou_id = 16;

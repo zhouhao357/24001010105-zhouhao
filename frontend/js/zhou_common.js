@@ -124,18 +124,21 @@ function zhou_initCanvas() {
   zhou_draw();
 }
 
-// 公共卡片渲染
+// 公共卡片渲染（仿真实腾讯视频：16:9 封面 + 时长 + 追 + 标题 + 标签 + 推荐语）
 function zhou_cardHtml(v) {
+  const zhou_tags = (v.zhou_type || '').split('/').filter(Boolean).slice(0, 2).join(' ');
   return `<div class="zhou_card" onclick="location.href='/detail.html?id=${v.zhou_id}'">
     <div class="zhou_card_cover">
       <img src="${v.zhou_cover}" alt="${v.zhou_title}" loading="lazy">
       ${v.zhou_is_vip ? '<span class="zhou_card_vip">VIP</span>' : ''}
       <span class="zhou_card_score">${v.zhou_score}</span>
+      <span class="zhou_card_dur">${v.zhou_duration}</span>
       <div class="zhou_card_play"><i class="iconfont icon-zuijinbofang"></i></div>
     </div>
     <div class="zhou_card_body">
       <div class="zhou_card_title">${v.zhou_title}</div>
-      <div class="zhou_card_meta"><span>${v.zhou_type}</span><span>${v.zhou_year}</span></div>
+      <div class="zhou_card_tags">${zhou_tags}</div>
+      <div class="zhou_card_desc">${(v.zhou_desc || '').slice(0, 22)}</div>
     </div></div>`;
 }
 

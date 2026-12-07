@@ -30,24 +30,25 @@ if (zhou_adminGuard()) {
     // 图表 1：栏目分布（饼图）
     echarts.init(document.getElementById('zhou_chart_cate')).setOption({
       tooltip: { trigger: 'item' },
-      series: [{ type: 'pie', radius: '65%', data: zhou_data.byCategory,
-        label: { formatter: '{b}: {c}' } }]
+      color: ['#21c7ff', '#4a9eff', '#7b6cff', '#ff6b9d', '#ffc857', '#4ecdc4', '#ff8f52', '#8899aa'],
+      series: [{ type: 'pie', radius: '62%', center: ['50%', '48%'],
+        data: zhou_data.byCategory, label: { formatter: '{b}: {c}', fontSize: 12 } }]
     });
     // 图表 2：播放量 TOP（柱状图）
     echarts.init(document.getElementById('zhou_chart_top')).setOption({
-      tooltip: { trigger: 'axis' }, grid: { left: 100, right: 20, top: 20, bottom: 30 },
-      xAxis: { type: 'value' },
-      yAxis: { type: 'category', data: zhou_data.topVideos.map(v => v.name).reverse(), axisLabel: { fontSize: 11 } },
+      tooltip: { trigger: 'axis' }, grid: { left: 110, right: 30, top: 20, bottom: 30 },
+      xAxis: { type: 'value', splitLine: { lineStyle: { color: '#f0f0f0' } } },
+      yAxis: { type: 'category', data: zhou_data.topVideos.map(v => v.name).reverse(), axisLabel: { fontSize: 12 } },
       series: [{ type: 'bar', data: zhou_data.topVideos.map(v => v.value).reverse(),
-        itemStyle: { color: '#ff6900' } }]
+        itemStyle: { color: '#21c7ff', borderRadius: [0, 4, 4, 0] }, barWidth: 16 }]
     });
     // 图表 3：更新趋势（折线图）
     echarts.init(document.getElementById('zhou_chart_trend')).setOption({
       tooltip: { trigger: 'axis' }, grid: { left: 40, right: 40, top: 20, bottom: 30 },
       xAxis: { type: 'category', data: zhou_data.trend.map(t => t.day) },
-      yAxis: { type: 'value', minInterval: 1 },
+      yAxis: { type: 'value', minInterval: 1, splitLine: { lineStyle: { color: '#f0f0f0' } } },
       series: [{ type: 'line', smooth: true, data: zhou_data.trend.map(t => t.value),
-        areaStyle: { color: 'rgba(255,105,0,.2)' }, lineStyle: { color: '#ff6900' }, itemStyle: { color: '#ff6900' } }]
+        areaStyle: { color: 'rgba(33,199,255,.18)' }, lineStyle: { color: '#21c7ff', width: 2.5 }, itemStyle: { color: '#21c7ff' } }]
     });
   })();
 }

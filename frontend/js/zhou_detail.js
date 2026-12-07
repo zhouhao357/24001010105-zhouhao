@@ -18,28 +18,37 @@ async function zhou_loadDetail() {
   }
   zhou_videoData = zhou_res.data.video;
   const v = zhou_videoData;
-  const zhou_eps = parseInt(v.zhou_duration) > 0 ? Math.min(parseInt(v.zhou_duration), 30) : 0;
+  const zhou_eps = parseInt(v.zhou_duration) > 0 ? Math.min(parseInt(v.zhou_duration), 40) : 0;
   const zhou_epHtml = zhou_eps
     ? Array.from({ length: zhou_eps }, (_, i) => `<div class="zhou_episode ${i === 0 ? 'zhou_active' : ''}" onclick="zhou_selectEp(this)">第${i + 1}集</div>`).join('')
-    : '<div style="color:#888;font-size:14px">正片播放 · ' + v.zhou_duration + '</div>';
+    : '<div class="zhou_ep_single">正片播放 · ' + v.zhou_duration + '</div>';
 
   document.getElementById('zhou_detail').innerHTML = `
     <div class="zhou_detail_top">
-      <div class="zhou_detail_cover"><img src="${v.zhou_cover}" alt="${v.zhou_title}"></div>
-      <div class="zhou_detail_info">
-        <h1>${v.zhou_title}</h1>
-        <div class="zhou_detail_meta">
-          <span class="zhou_score">★ ${v.zhou_score}</span>
-          <span>${v.zhou_year}</span><span>${v.zhou_area}</span><span>${v.zhou_type}</span>
-          <span>${v.zhou_duration}</span>${v.zhou_is_vip ? '<span style="color:#ffb400">VIP</span>' : ''}
+      <div>
+        <div class="zhou_player" onclick="zhou_play()">
+          <img src="${v.zhou_cover}" alt="${v.zhou_title}">
+          <span class="zhou_player_tip">${v.zhou_title} · ${v.zhou_duration}</span>
         </div>
-        <p class="zhou_detail_desc">${v.zhou_desc}</p>
-        <div class="zhou_detail_actions">
-          <button class="zhou_btn" onclick="zhou_play()"><i class="iconfont icon-zuijinbofang"></i> 立即播放</button>
-          <button class="zhou_btn_ghost" id="zhou_fav_btn" onclick="zhou_toggleFav()"><i class="iconfont icon-shoucangdianzan"></i> 收藏</button>
+        <div class="zhou_detail_info">
+          <h1>${v.zhou_title}</h1>
+          <div class="zhou_detail_meta">
+            <span class="zhou_score">★ ${v.zhou_score}</span>
+            <span>${v.zhou_year}</span><span>${v.zhou_area}</span><span>${v.zhou_type}</span>
+            <span>${v.zhou_duration}</span>${v.zhou_is_vip ? '<span style="color:#ffcc66">VIP</span>' : ''}
+          </div>
+          <p class="zhou_detail_desc">${v.zhou_desc}</p>
+          <div class="zhou_detail_actions">
+            <button class="zhou_btn" onclick="zhou_play()">▶ 立即播放</button>
+            <button class="zhou_btn_ghost" id="zhou_fav_btn" onclick="zhou_toggleFav()"><i class="iconfont icon-shoucangdianzan"></i> 收藏</button>
+          </div>
+          <div class="zhou_detail_stats"><span>${v.zhou_views.toLocaleString()} 次播放</span><span>${v.zhou_created_at}</span></div>
         </div>
-        <div class="zhou_detail_stats"><span>${v.zhou_views.toLocaleString()} 次播放</span><span>${v.zhou_created_at}</span></div>
       </div>
+      <aside class="zhou_ep_panel">
+        <h3>选集</h3>
+        <div class="zhou_ep_list">${zhou_epHtml}</div>
+      </aside>
     </div>
 
     <div class="zhou_ai_box">
@@ -54,11 +63,11 @@ async function zhou_loadDetail() {
     </div>
 
     <div class="zhou_detail_tabs">
-      <div class="zhou_detail_tab zhou_active" onclick="zhou_switchTab(this,'zhou_tab_ep')">选集</div>
+      <div class="zhou_detail_tab zhou_active" onclick="zhou_switchTab(this,'zhou_tab_ep')">简介</div>
       <div class="zhou_detail_tab" onclick="zhou_switchTab(this,'zhou_tab_comment')">评论</div>
       <div class="zhou_detail_tab" onclick="zhou_switchTab(this,'zhou_tab_related')">相关推荐</div>
     </div>
-    <div id="zhou_tab_ep"><div class="zhou_episodes">${zhou_epHtml}</div></div>
+    <div id="zhou_tab_ep"><div class="zhou_episodes" style="display:none"></div><div class="zhou_detail_desc_full">${v.zhou_desc}</div></div>
     <div id="zhou_tab_comment" style="display:none">
       <div class="zhou_comment_form">
         <input class="zhou_input" id="zhou_comment_input" placeholder="说点什么吧...">

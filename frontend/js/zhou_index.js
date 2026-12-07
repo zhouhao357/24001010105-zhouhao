@@ -23,10 +23,10 @@ async function zhou_loadHome() {
   zhou_renderHeroInfo(0);
   zhou_heroAuto();
 
-  // 分类入口
+  // 分类入口（横向文字条）
   const zhou_cateIcons = ['★','V','▣','◉','♥','✦','▤','◐'];
   document.getElementById('zhou_cates').innerHTML = categories.map((c, i) =>
-    `<div class="zhou_cate" onclick="location.href='/list.html?cate=${c.zhou_id}'"><i>${zhou_cateIcons[i % zhou_cateIcons.length]}</i><span>${c.zhou_name}</span></div>`).join('');
+    `<div class="zhou_cate ${i === 0 ? 'zhou_active' : ''}" onclick="location.href='/list.html?cate=${c.zhou_id}'"><i>${zhou_cateIcons[i % zhou_cateIcons.length]}</i>${c.zhou_name}</div>`).join('');
 
   // Tab 过滤
   const zhou_cateNames = ['全部', ...categories.slice(0, 5).map(c => c.zhou_name)];
