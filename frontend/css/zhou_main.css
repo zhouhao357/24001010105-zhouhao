@@ -37,15 +37,11 @@ button, input, textarea, select { font-family: inherit; outline: none; }
   display: flex; flex-direction: column; padding: 26px 0 0;
 }
 .zhou_logo {
-  display: flex; align-items: center; gap: 8px; padding: 0 24px 30px;
+  display: flex; align-items: center; gap: 9px; padding: 0 24px 30px;
   font-size: 19px; font-weight: 800; color: #fff; letter-spacing: -1px; flex-shrink: 0;
 }
-.zhou_logo_play {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 30px; height: 30px; border-radius: 9px; font-size: 15px; color: #fff;
-  background: linear-gradient(135deg, #00c8ff 0%, #0a7cff 45%, #ff5a00 100%);
-  box-shadow: 0 2px 10px rgba(0,160,255,.35);
-}
+.zhou_logo_img { width: 30px; height: 30px; flex-shrink: 0; }
+.zhou_logo_text { color: #fff; }
 .zhou_side_nav { flex: 1; overflow-y: auto; }
 .zhou_side_nav a {
   display: flex; align-items: center; gap: 12px; padding: 12px 24px;
@@ -241,6 +237,8 @@ button, input, textarea, select { font-family: inherit; outline: none; }
 }
 .zhou_footer_inner { max-width: 1280px; margin: 0 auto; }
 .zhou_footer p { margin-bottom: 8px; }
+.zhou_footer_brand { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; color: #fff !important; }
+.zhou_footer_brand img { width: 24px; height: 24px; }
 /* 页脚左侧补上导航宽度，保持整幅背景连贯 */
 .zhou_footer::before {
   content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 160px;

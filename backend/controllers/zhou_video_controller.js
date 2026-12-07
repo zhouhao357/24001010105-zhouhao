@@ -6,7 +6,10 @@
 const { zhou_query, zhou_one, zhou_exec, zhou_num } = require('../models/zhou_model');
 const { zhou_ok, zhou_fail } = require('../middleware/zhou_response');
 
-const zhou_fields = 'zhou_id,zhou_title,zhou_category_id,zhou_cover,zhou_desc,zhou_year,zhou_area,zhou_type,zhou_score,zhou_duration,zhou_views,zhou_is_vip,zhou_created_at';
+// 列表页字段（精简）：只返回卡片需要展示的内容
+const zhou_list_fields = 'zhou_id,zhou_title,zhou_category_id,zhou_cover,zhou_desc,zhou_year,zhou_area,zhou_type,zhou_score,zhou_duration,zhou_views,zhou_is_vip,zhou_created_at';
+// 详情页字段（完整）：比列表多出导演、主演、别名、语言、更新状态、追剧人数
+const zhou_detail_fields = zhou_list_fields + ',zhou_director,zhou_actors,zhou_alias,zhou_language,zhou_status,zhou_want_count';
 
 const zhou_shape = (v) => ({
   zhou_id: v.zhou_id,
@@ -21,7 +24,13 @@ const zhou_shape = (v) => ({
   zhou_duration: v.zhou_duration,
   zhou_views: v.zhou_views,
   zhou_is_vip: v.zhou_is_vip,
-  zhou_created_at: v.zhou_created_at
+  zhou_created_at: v.zhou_created_at,
+  zhou_director: v.zhou_director,
+  zhou_actors: v.zhou_actors,
+  zhou_alias: v.zhou_alias,
+  zhou_language: v.zhou_language,
+  zhou_status: v.zhou_status,
+  zhou_want_count: v.zhou_want_count
 });
 
 // GET /api/video/list?page=1&size=12&cate=&kw=
@@ -37,7 +46,7 @@ async function zhou_list(req, res) {
     if (zhou_kw) { zhou_where.push('(zhou_title LIKE ? OR zhou_desc LIKE ? OR zhou_type LIKE ?)'); const k = `%${zhou_kw}%`; zhou_params.push(k, k, k); }
     const zhou_sqlWhere = zhou_where.length ? ' WHERE ' + zhou_where.join(' AND ') : '';
     const zhou_total = (await zhou_one(`SELECT COUNT(*) AS n FROM zhou_video${zhou_sqlWhere}`, zhou_params)).n;
-    const zhou_rows = await zhou_query(`SELECT ${zhou_fields} FROM zhou_video${zhou_sqlWhere} ORDER BY zhou_views DESC LIMIT ? OFFSET ?`, [...zhou_params, zhou_size, (zhou_page - 1) * zhou_size]);
+    const zhou_rows = await zhou_query(`SELECT ${zhou_list_fields} FROM zhou_video${zhou_sqlWhere} ORDER BY zhou_views DESC LIMIT ? OFFSET ?`, [...zhou_params, zhou_size, (zhou_page - 1) * zhou_size]);
     zhou_ok(res, { list: zhou_rows.map(zhou_shape), total: zhou_total, page: zhou_page, size: zhou_size });
   } catch (e) { zhou_fail(res, 500, '列表查询失败：' + e.message); }
 }
@@ -47,10 +56,10 @@ async function zhou_detail(req, res) {
   try {
     const zhou_id = parseInt(req.query.id || req.params.id);
     if (!zhou_id) return zhou_fail(res, 400, '缺少 id 参数');
-    const zhou_row = await zhou_one(`SELECT ${zhou_fields} FROM zhou_video WHERE zhou_id = ?`, [zhou_id]);
+    const zhou_row = await zhou_one(`SELECT ${zhou_detail_fields} FROM zhou_video WHERE zhou_id = ?`, [zhou_id]);
     if (!zhou_row) return zhou_fail(res, 404, '视频不存在');
     await zhou_exec('UPDATE zhou_video SET zhou_views = zhou_views + 1 WHERE zhou_id = ?', [zhou_id]);
-    const zhou_related = await zhou_query(`SELECT ${zhou_fields} FROM zhou_video WHERE zhou_category_id = ? AND zhou_id != ? ORDER BY zhou_views DESC LIMIT 4`, [zhou_row.zhou_category_id, zhou_id]);
+    const zhou_related = await zhou_query(`SELECT ${zhou_list_fields} FROM zhou_video WHERE zhou_category_id = ? AND zhou_id != ? ORDER BY zhou_views DESC LIMIT 4`, [zhou_row.zhou_category_id, zhou_id]);
     zhou_ok(res, { video: zhou_shape(zhou_row), related: zhou_related.map(zhou_shape) });
   } catch (e) { zhou_fail(res, 500, '详情查询失败：' + e.message); }
 }
@@ -77,8 +86,8 @@ async function zhou_category(req, res) {
 async function zhou_home(req, res) {
   try {
     const zhou_cates = await zhou_query('SELECT zhou_id,zhou_name,zhou_en FROM zhou_category ORDER BY zhou_sort');
-    const zhou_banner = await zhou_query(`SELECT ${zhou_fields} FROM zhou_video ORDER BY zhou_views DESC LIMIT 5`);
-    const zhou_recommend = await zhou_query(`SELECT ${zhou_fields} FROM zhou_video ORDER BY zhou_score DESC, zhou_views DESC LIMIT 12`);
+    const zhou_banner = await zhou_query(`SELECT ${zhou_list_fields} FROM zhou_video ORDER BY zhou_views DESC LIMIT 5`);
+    const zhou_recommend = await zhou_query(`SELECT ${zhou_list_fields} FROM zhou_video ORDER BY zhou_score DESC, zhou_views DESC LIMIT 12`);
     zhou_ok(res, { categories: zhou_cates, banner: zhou_banner.map(zhou_shape), recommend: zhou_recommend.map(zhou_shape) });
   } catch (e) { zhou_fail(res, 500, '首页数据失败：' + e.message); }
 }

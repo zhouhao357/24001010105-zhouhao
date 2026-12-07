@@ -34,6 +34,12 @@ CREATE TABLE zhou_video (
   zhou_duration VARCHAR(50) NOT NULL COMMENT '时长/集数',
   zhou_views INT NOT NULL DEFAULT 0 COMMENT '播放量',
   zhou_is_vip TINYINT NOT NULL DEFAULT 0 COMMENT '是否VIP 0否1是',
+  zhou_director VARCHAR(100) NOT NULL DEFAULT '' COMMENT '导演',
+  zhou_actors VARCHAR(300) NOT NULL DEFAULT '' COMMENT '主演',
+  zhou_alias VARCHAR(200) NOT NULL DEFAULT '' COMMENT '别名',
+  zhou_language VARCHAR(50) NOT NULL DEFAULT '国语' COMMENT '语言',
+  zhou_status VARCHAR(20) NOT NULL DEFAULT '连载' COMMENT '更新状态',
+  zhou_want_count INT NOT NULL DEFAULT 0 COMMENT '追剧人数',
   zhou_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='视频内容表';
 
@@ -73,14 +79,14 @@ CREATE TABLE zhou_history (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='观看历史表';
 
 INSERT INTO zhou_category (zhou_name, zhou_en, zhou_icon, zhou_sort) VALUES
-('电视剧','tv','icon-tv',1),
-('电影','movie','icon-movie',2),
-('综艺','variety','icon-variety',3),
-('动漫','anime','icon-anime',4),
-('纪录片','documentary','icon-documentary',5),
-('体育','sports','icon-sports',6),
-('新闻','news','icon-news',7),
-('少儿','kids','icon-kids',8);
+('电视剧','tv','icon-zuijinbofang',1),
+('电影','movie','icon-yingyongguanli',2),
+('综艺','variety','icon-yooxi',3),
+('动漫','anime','icon-zhuangban',4),
+('纪录片','documentary','icon-daoru',5),
+('体育','sports','icon-yunbeiguanli',6),
+('新闻','news','icon-wodexiaoxi',7),
+('少儿','kids','icon-shangcheng',8);
 
 INSERT INTO zhou_video (zhou_title,zhou_category_id,zhou_cover,zhou_desc,zhou_year,zhou_area,zhou_type,zhou_score,zhou_duration,zhou_views,zhou_is_vip) VALUES
 ('繁花',1,'/images/cover1.jpg','以上世纪九十年代的上海为背景，讲述阿宝在商海沉浮中成长的故事，展现时代变迁下的人情百态。',2023,'中国大陆','剧情/商战',9.2,'共30集',128000000,1),
@@ -135,6 +141,24 @@ INSERT INTO zhou_favorite (zhou_user_id,zhou_video_id) VALUES
 
 INSERT INTO zhou_history (zhou_user_id,zhou_video_id,zhou_progress) VALUES
 (2,1,85),(2,3,42),(2,6,100),(3,7,60),(3,9,100),(3,10,25),(4,3,90),(4,6,100),(5,4,75),(5,11,30),(6,12,100),(6,16,55),(7,15,80),(8,2,100),(8,16,45),(9,7,70);
+
+-- 补充视频详情专属字段（导演/主演/别名/语言/更新状态/追剧人数），使详情页内容多于列表页
+UPDATE zhou_video SET zhou_director='王家卫', zhou_actors='胡歌 / 童瑶 / 张译', zhou_alias='Blossoms Shanghai', zhou_language='国语', zhou_status='已完结', zhou_want_count=286000 WHERE zhou_id=1;
+UPDATE zhou_video SET zhou_director='辛爽', zhou_actors='范伟 / 秦昊 / 陈明昊', zhou_alias='The Long Season', zhou_language='国语', zhou_status='已完结', zhou_want_count=421000 WHERE zhou_id=2;
+UPDATE zhou_video SET zhou_director='杨磊', zhou_actors='张鲁一 / 于和伟 / 陈瑾', zhou_alias='Three-Body', zhou_language='国语', zhou_status='已完结', zhou_want_count=512000 WHERE zhou_id=3;
+UPDATE zhou_video SET zhou_director='徐纪周', zhou_actors='张颂文 / 张译 / 吴刚', zhou_alias='The Knockout', zhou_language='国语', zhou_status='已完结', zhou_want_count=638000 WHERE zhou_id=4;
+UPDATE zhou_video SET zhou_director='孙皓', zhou_actors='张若昀 / 李沁 / 陈道明', zhou_alias='Joy of Life II', zhou_language='国语', zhou_status='连载中', zhou_want_count=398000 WHERE zhou_id=5;
+UPDATE zhou_video SET zhou_director='郭帆', zhou_actors='吴京 / 刘德华 / 李雪健', zhou_alias='The Wandering Earth II', zhou_language='国语', zhou_status='已完结', zhou_want_count=876000 WHERE zhou_id=6;
+UPDATE zhou_video SET zhou_director='张一白', zhou_actors='沈腾 / 岳云鹏 / 张译', zhou_alias='Full River Red', zhou_language='国语', zhou_status='已完结', zhou_want_count=452000 WHERE zhou_id=7;
+UPDATE zhou_video SET zhou_director='乌尔善', zhou_actors='于适 / 费翔 / 娜然', zhou_alias='Creation of the Gods I', zhou_language='国语', zhou_status='已完结', zhou_want_count=364000 WHERE zhou_id=8;
+UPDATE zhou_video SET zhou_director='卓亦凡 / 申奥', zhou_actors='陈泽 / 王传君 / 魏砚', zhou_alias='No More Bets', zhou_language='国语', zhou_status='已完结', zhou_want_count=587000 WHERE zhou_id=9;
+UPDATE zhou_video SET zhou_director='张蓝心', zhou_actors='贾玲 / 雷佳音 / 张小斐', zhou_alias='YOLO', zhou_language='国语', zhou_status='已完结', zhou_want_count=413000 WHERE zhou_id=10;
+UPDATE zhou_video SET zhou_director='严敏', zhou_actors='邓超 / 沙溢 / 颜人中', zhou_alias='Keep Running Season 12', zhou_language='国语', zhou_status='连载中', zhou_want_count=245000 WHERE zhou_id=11;
+UPDATE zhou_video SET zhou_director='洪涛', zhou_actors='那英 / 周深 / 姚晓棠', zhou_alias='Singer 2024', zhou_language='国语', zhou_status='连载中', zhou_want_count=321000 WHERE zhou_id=12;
+UPDATE zhou_video SET zhou_director='严敏', zhou_actors='黄磊 / 罗晋 / 张艺兴', zhou_alias='Go Fighting Season 9', zhou_language='国语', zhou_status='已完结', zhou_want_count=198000 WHERE zhou_id=13;
+UPDATE zhou_video SET zhou_director='王文涛', zhou_actors='龙洋 / 陈雷 / 沙桐', zhou_alias='Chinese Poetry Conference', zhou_language='国语', zhou_status='连载中', zhou_want_count=167000 WHERE zhou_id=14;
+UPDATE zhou_video SET zhou_director='玄机科技', zhou_actors='陈安 / 秦风', zhou_alias='Joy of Life Animation', zhou_language='国语', zhou_status='连载中', zhou_want_count=142000 WHERE zhou_id=15;
+UPDATE zhou_video SET zhou_director='上司拓哉 / 植田佳奈', zhou_actors='佐藤佐和 / 村田真奈', zhou_alias='Frieren', zhou_language='日语', zhou_status='连载中', zhou_want_count=386000 WHERE zhou_id=16;
 
 -- 更新内容创建时间分布，使仪表盘「近 7 日趋势」图呈现真实曲线
 UPDATE zhou_video SET zhou_created_at = DATE_SUB(NOW(), INTERVAL 6 DAY) WHERE zhou_id IN (1,2,3);

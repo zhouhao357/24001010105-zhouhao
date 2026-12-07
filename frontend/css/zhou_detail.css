@@ -26,6 +26,9 @@
 .zhou_detail_meta span { background: var(--zhou-panel2); padding: 4px 12px; border-radius: 4px; font-size: 13px; color: rgba(255,255,255,.75); }
 .zhou_detail_meta .zhou_score { color: #ffb400; font-weight: 700; font-size: 16px; background: transparent; padding-left: 0; }
 .zhou_detail_desc { color: rgba(255,255,255,.65); font-size: 14px; line-height: 1.9; margin-bottom: 20px; }
+.zhou_detail_crew { margin-bottom: 16px; border-top: 1px solid var(--zhou-border); padding-top: 14px; }
+.zhou_crew_row { display: flex; gap: 12px; font-size: 13px; color: rgba(255,255,255,.7); margin-bottom: 8px; }
+.zhou_crew_label { color: rgba(255,255,255,.4); width: 40px; flex-shrink: 0; }
 .zhou_detail_actions { display: flex; gap: 12px; margin-bottom: 18px; }
 .zhou_detail_actions button { min-width: 120px; }
 .zhou_detail_stats { display: flex; gap: 28px; color: var(--zhou-sub); font-size: 13px; }

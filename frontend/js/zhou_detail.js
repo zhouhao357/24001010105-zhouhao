@@ -35,14 +35,24 @@ async function zhou_loadDetail() {
           <div class="zhou_detail_meta">
             <span class="zhou_score">★ ${v.zhou_score}</span>
             <span>${v.zhou_year}</span><span>${v.zhou_area}</span><span>${v.zhou_type}</span>
-            <span>${v.zhou_duration}</span>${v.zhou_is_vip ? '<span style="color:#ffcc66">VIP</span>' : ''}
+            <span>${v.zhou_duration}</span><span>${v.zhou_language}</span><span>${v.zhou_status}</span>
+            ${v.zhou_is_vip ? '<span style="color:#ffcc66">VIP</span>' : ''}
+          </div>
+          <div class="zhou_detail_crew">
+            <div class="zhou_crew_row"><span class="zhou_crew_label">导演</span><span>${v.zhou_director || '—'}</span></div>
+            <div class="zhou_crew_row"><span class="zhou_crew_label">主演</span><span>${v.zhou_actors || '—'}</span></div>
+            <div class="zhou_crew_row"><span class="zhou_crew_label">别名</span><span>${v.zhou_alias || '—'}</span></div>
           </div>
           <p class="zhou_detail_desc">${v.zhou_desc}</p>
           <div class="zhou_detail_actions">
             <button class="zhou_btn" onclick="zhou_play()">▶ 立即播放</button>
             <button class="zhou_btn_ghost" id="zhou_fav_btn" onclick="zhou_toggleFav()"><i class="iconfont icon-shoucangdianzan"></i> 收藏</button>
           </div>
-          <div class="zhou_detail_stats"><span>${v.zhou_views.toLocaleString()} 次播放</span><span>${v.zhou_created_at}</span></div>
+          <div class="zhou_detail_stats">
+            <span>${v.zhou_views.toLocaleString()} 次播放</span>
+            <span>${Number(v.zhou_want_count || 0).toLocaleString()} 人追剧</span>
+            <span>${v.zhou_created_at}</span>
+          </div>
         </div>
       </div>
       <aside class="zhou_ep_panel">

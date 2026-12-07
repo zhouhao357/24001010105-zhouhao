@@ -22,7 +22,7 @@ function zhou_adminSide(zhou_active) {
     { name: '返回前台', href: '/index.html', key: 'front' }
   ];
   return `<aside class="zhou_admin_side">
-    <div class="zhou_admin_logo">腾讯视频 · 管理后台</div>
+    <div class="zhou_admin_logo"><img src="/images/logo.svg" alt="腾讯视频"> 腾讯视频 · 管理后台</div>
     <nav class="zhou_admin_nav">${zhou_items.map(i =>
       `<a href="${i.href}" class="${i.key === zhou_active ? 'zhou_active' : ''}">${i.name}</a>`).join('')}</nav>
     <div class="zhou_admin_sidefoot">周浩 · 24001010105<br>高级网页设计 I 三级项目</div>

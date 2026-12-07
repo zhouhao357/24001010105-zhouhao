@@ -31,7 +31,10 @@ function zhou_renderHeader() {
     : `<a href="/login.html" class="zhou_login_btn">登录</a>`;
   // 左侧竖排导航
   const zhou_sidebar = `<aside class="zhou_sidebar">
-    <a href="/index.html" class="zhou_logo"><span class="zhou_logo_play">▶</span>腾讯视频</a>
+    <a href="/index.html" class="zhou_logo">
+      <img src="/images/logo.svg" class="zhou_logo_img" alt="腾讯视频">
+      <span class="zhou_logo_text">腾讯视频</span>
+    </a>
     <nav class="zhou_side_nav">${zhou_navHtml}</nav>
     <div class="zhou_side_foot">周浩 · 24001010105<br>高级网页设计 I</div>
   </aside>`;
@@ -53,8 +56,9 @@ function zhou_renderHeader() {
 
 function zhou_renderFooter() {
   return `<footer class="zhou_footer"><div class="zhou_footer_inner">
-    <p>腾讯视频的模仿与制作 · 《高级网页设计 I》三级项目</p>
-    <p>周浩 · 24001010105 · 计科24001 · 前端原生 HTML/CSS/JavaScript + Node.js + MySQL</p>
+    <p class="zhou_footer_brand"><img src="/images/logo.svg" alt="腾讯视频"> 腾讯视频的模仿与制作</p>
+    <p>《高级网页设计 I》三级项目 · 周浩 · 24001010105 · 计科24001</p>
+    <p>前端原生 HTML/CSS/JavaScript + Node.js + Express + MySQL 8.4</p>
   </div></footer>`;
 }
 
