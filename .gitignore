@@ -6,3 +6,5 @@ backend/.env
 .playwright-cli/
 .screenshots/
 docs/_preview/
+backend/.git-ca-bundle.pem
+backend/.steamtools-ca.pem
