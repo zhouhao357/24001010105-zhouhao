@@ -65,3 +65,16 @@ tencent-video/
 ## 五、发布地址
 
 GitHub：<https://github.com/zhouhao357/24001010105-zhouhao.git>
+
+## 六、演示视频
+
+项目功能演示视频（约 3 分钟，含首页轮播、栏目筛选、详情页与选集、评论区、AI 观影助手流式问答、搜索、登录与个人中心、后台仪表盘与视频管理）：
+
+<video controls width="720" preload="metadata"
+  src="https://raw.githubusercontent.com/zhouhao357/24001010105-zhouhao/master/docs/demo/demo-video.mp4">
+  浏览器不支持 video 标签时，请点击下方链接下载观看。
+</video>
+
+- 在线播放：<https://raw.githubusercontent.com/zhouhao357/24001010105-zhouhao/master/docs/demo/demo-video.mp4>
+- 下载文件：<https://github.com/zhouhao357/24001010105-zhouhao/raw/master/docs/demo/demo-video.mp4>
+- 仓库路径：`docs/demo/demo-video.mp4`
